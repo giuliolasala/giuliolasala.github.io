@@ -9,7 +9,7 @@ team: Individual project
 tools: [MATLAB, Finite volumes, Staggered grid, Sparse LU]
 featured: true
 order: 2
-cover: images/cover-cavity.png
+cover: images/cover-cavity-v2.png
 math: true
 links:
   - label: Source code (MATLAB)
