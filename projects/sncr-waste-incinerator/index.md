@@ -8,7 +8,7 @@ date_label: October 2025
 team: Individual project
 tools: [MATLAB, Chemical kinetics, Stiff ODEs, Plug-flow reactor, Constrained optimisation]
 order: 4
-cover: images/cover-map.png
+cover: images/cover-sysav.jpg
 math: true
 links:
   - label: Source code (MATLAB)
@@ -77,4 +77,4 @@ The map shows the trade-off behind the dosing law: higher β always removes more
 
 Two global reactions, isothermal plug flow and perfect mixing make this a screening model: it predicts trends and good operating ranges rather than exact emissions. Mixing of the ammonia jet and temperature measurement errors are the main uncertainties.
 
-<p class="note">The operating data of the SYSAV plant were provided with DTU course 28244.</p>
+<p class="note">The operating data of the SYSAV plant were provided with DTU course 28244. Cover photo: Sysav (press image).</p>
