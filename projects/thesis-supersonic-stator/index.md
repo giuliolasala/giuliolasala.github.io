@@ -3,13 +3,13 @@ layout: project
 title: Shape optimisation of supersonic stator blades for two-phase turbines
 summary: An automated CFD shape-optimisation framework, assisted by machine learning, for a supersonic stator blade working with two-phase cyclopentane.
 card: Automated CFD, Gaussian-process surrogates and Bayesian optimisation cut the residual loss of a two-phase supersonic stator by 15.7%.
-context: Master's thesis · Politecnico di Torino, carried out at DTU Construct (Section of Thermal Energy)
+context: Master's thesis · Politecnico di Torino and DTU Construct
 date_label: June 2026
 team: Individual thesis, supervised by Prof. Daniela Anna Misul (PoliTo) and by Prof. Fredrik Haglind, Roberto Agromayor and Andrea Cioffi (DTU)
 tools: [ANSYS Fluent, ANSYS Workbench, Python, Gaussian process regression, Bayesian optimisation, B-splines]
 featured: true
 order: 1
-cover: images/cover-mach-v2.png
+cover: images/cover-mach-v3.png
 math: true
 ---
 

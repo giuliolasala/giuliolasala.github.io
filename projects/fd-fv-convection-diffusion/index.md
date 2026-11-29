@@ -8,7 +8,7 @@ date_label: March 2026
 team: Individual project
 tools: [MATLAB, Finite differences, Finite volumes, CDS / UDS, Linear solvers]
 order: 6
-cover: images/cover-cfd-field.png
+cover: images/cover-convdiff.png
 math: true
 links:
   - label: Source code (MATLAB)
@@ -70,8 +70,4 @@ The centreline profiles show the cost of upwinding. CDS is already close to the 
 
 The corner-flow results have no reference solution. The convergence checks rely on the report's own mesh sweeps and on the heat balance. The Péclet study stops at n = 100, so the plateau values are not resolved. The main lesson is the one from Problem 2b: a converged-looking flux at high Pe can still be a mesh artefact, and a conservative scheme does not guarantee an accurate wall gradient.
 
-## Credits and data
-
-The functions `MYpolyval`, `WLSpolyfit` and `PlotToFileColorPDF` were provided by Prof. Harry B. Bingham (DTU) for course 41317. The course benchmark files used for sanity checks are not included in the code.
-
-Source code: [MATLAB code](https://github.com/giuliolasala/giuliolasala.github.io/tree/main/projects/fd-fv-convection-diffusion/code). The README in that folder lists the files and how to run them.
+<p class="note">The functions <code>MYpolyval</code>, <code>WLSpolyfit</code> and <code>PlotToFileColorPDF</code> were provided by Prof. Harry B. Bingham for DTU course 41317; everything else in the code was written by me. The course benchmark files used for sanity checks are not included.</p>
