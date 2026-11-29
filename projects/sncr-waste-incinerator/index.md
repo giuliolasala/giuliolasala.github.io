@@ -29,7 +29,7 @@ The SYSAV plant in Malmö burns about 13 t/h of municipal waste, about 40 MW of 
 - **Validation**: the model reproduces the temperature window of plug-flow reactor experiments from the literature, with the minimum NO between about 1130 and 1230 K.
 
 <figure>
-  <img src="images/model-validation.png" alt="Outlet NO against temperature for three ammonia-to-NO ratios, with the optimal temperature window marked">
+  <img src="images/model-validation-orig.png" alt="Outlet NO against temperature for three ammonia-to-NO ratios, with the optimal temperature window marked">
   <figcaption>Model validation: outlet NO against temperature for three NH₃/NO ratios β, with the reduction window marked.</figcaption>
 </figure>
 
@@ -37,28 +37,40 @@ The SYSAV plant in Malmö burns about 13 t/h of municipal waste, about 40 MW of 
 
 Four existing openings were compared through their residence time to the furnace exit, from about 250 ms at the throat to 925 ms at the upper over-fire-air port. The longest residence time gave the best result: about 70% NO reduction with 7 ppm of slip at the mean furnace temperature.
 
+<figure>
+  <img src="images/injection-level.png" alt="NO reduction and ammonia slip for the four candidate injection ports at minimum, mean and maximum furnace temperature, with their residence times">
+  <figcaption>NO reduction (left) and residence time and NH₃ slip (right) for the four candidate injection ports at β = 1.</figcaption>
+</figure>
+
 The NH₃/NO ratio β was then varied at the minimum, mean and maximum furnace temperatures. More ammonia helps up to a plateau, after which it only adds slip; the best β rises with temperature, from 0.5 at 862 °C to 2.0 at 959 °C.
 
 <figure>
-  <img src="images/beta-study.png" alt="NO reduction and ammonia slip against the ammonia-to-NO ratio for three furnace temperatures">
+  <img src="images/beta-study-orig.png" alt="NO reduction and ammonia slip against the ammonia-to-NO ratio for three furnace temperatures">
   <figcaption>NO reduction (left) and NH₃ slip (right) against β at the minimum, mean and maximum furnace temperatures.</figcaption>
 </figure>
 
 ## Temperature-dependent dosing law
 
-The measured furnace temperature fluctuates between 860 and 960 °C. Its distribution was split into 20 bins, the optimal β was found for each one under the slip limit, and the result was condensed into a three-step law β(T) that a plant control system can apply. The step positions and levels were optimised to maximise the expected NO reduction weighted by how often each temperature occurs.
+The measured furnace temperature fluctuates between 860 and 960 °C within minutes, so a single fixed dose cannot be optimal.
 
 <figure>
-  <img src="images/beta-control-law.png" alt="Measured temperature distribution with the segment boundaries, and the resulting three-step ammonia dosing law">
-  <figcaption>Measured temperature distribution with the segment boundaries (top) and the resulting three-step dosing law β(T) (bottom).</figcaption>
+  <img src="images/temperature-profile.png" alt="Measured furnace temperature over about three hours, fluctuating between 860 and 960 degrees Celsius">
+  <figcaption>Measured furnace temperature at the injection level over about three hours of operation.</figcaption>
 </figure>
+
+The temperature distribution was split into 20 bins and the optimal β was found for each one under the slip limit.
 
 <figure>
-  <img src="images/operating-map-v2.png" alt="Map of NO reduction over furnace temperature and ammonia ratio, with the 15 ppm slip limit and the three-step dosing law">
-  <figcaption>Operating map from the kinetic model: NO reduction over temperature and β, with the 15 ppm slip limit (dashed line) and the three-step dosing law (red). In the hatched area the NH₃ slip exceeds the limit.</figcaption>
+  <img src="images/beta-star-per-bin.png" alt="Optimal ammonia ratio for each temperature bin, rising in steps from 0.5 to 2.0">
+  <figcaption>Optimal β for each temperature bin under the 15 ppm slip limit.</figcaption>
 </figure>
 
-The map shows the trade-off behind the dosing law: higher β always removes more NO, but at low temperature the extra ammonia does not react and leaves as slip. The law follows the slip limit upwards as the furnace gets hotter; in the coldest bins, below about 885 °C, even the minimum dose slightly exceeds the limit, which is where the 4.3% of violations comes from.
+The result was condensed into a three-step law β(T) that a plant control system can apply. The step positions and levels were optimised to maximise the expected NO reduction weighted by how often each temperature occurs.
+
+<figure>
+  <img src="images/piecewise-beta.png" alt="Measured temperature distribution with the segment boundaries, and the resulting three-step ammonia dosing law">
+  <figcaption>Temperature distribution with the segment boundaries (top) and the resulting three-step dosing law β(T) (bottom).</figcaption>
+</figure>
 
 | Indicator | Value |
 |---|---|
@@ -69,9 +81,11 @@ The map shows the trade-off behind the dosing law: higher β always removes more
 | Dosing range | β from 0.5 to 2.0 |
 
 <figure>
-  <img src="images/per-bin-results.png" alt="Bar charts of NO reduction and ammonia slip for each of the twenty temperature bins">
-  <figcaption>NO reduction and NH₃ slip for each temperature bin with the optimal dose.</figcaption>
+  <img src="images/per-bin-results-orig.png" alt="Bar charts of NO reduction and ammonia slip for each of the twenty temperature bins">
+  <figcaption>NO reduction (left) and NH₃ slip (right) for each temperature bin with the optimal dose.</figcaption>
 </figure>
+
+Higher β always removes more NO, but at low temperature the extra ammonia does not react and leaves as slip. In the coldest bins even the minimum dose slightly exceeds the limit, which is where the 4.3% of violations comes from.
 
 ## Limitations
 
