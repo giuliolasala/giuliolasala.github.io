@@ -2,7 +2,7 @@
 layout: project
 title: Green ammonia in Iceland, alkaline vs solid-oxide electrolysis
 summary: Techno-economic and carbon-footprint comparison of a 100,000 t/year geothermal-powered green ammonia plant in Iceland with alkaline (AWE) or solid-oxide (SOEC) electrolysis, modelled in Aspen Plus.
-card: Aspen Plus models, heat integration and LCOA of a geothermal green-ammonia plant: AWE against SOEC.
+card: "Aspen Plus models, heat integration and LCOA of a geothermal green-ammonia plant: AWE against SOEC."
 context: DTU · 41418 Green Fuels and Power-to-X
 date_label: May 2026
 team: Group of 6, with Areti Dimitriou, Björn Skarphéðinsson, Orri Freyr Ingimundarson, Trausti Lúkas Adamsson and Örvar Ernir Elvarsson

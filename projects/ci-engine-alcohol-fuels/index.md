@@ -2,7 +2,7 @@
 layout: project
 title: Diesel engine on GTL, ethanol and methanol fuels
 summary: Injection-timing and air–fuel ratio sweeps on a single-cylinder direct-injection CI engine run on GTL and on ethanol- and methanol-based fuels, analysed for heat release, load, efficiency and NOx.
-card: Injection timing and λ sweeps on a direct-injection CI engine: heat release, efficiency and the NOx trade-off for three fuels.
+card: "Injection timing and λ sweeps on a direct-injection CI engine: heat release, efficiency and the NOx trade-off for three fuels."
 context: DTU · 41346 Internal Combustion Engines, Experimental Methods and Data Processing
 date_label: June 2026
 team: Pair project with Max Hardwicke

@@ -27,3 +27,7 @@ projects/*/code/img/
 # Claude Code (private instructions and local settings)
 CLAUDE.md
 .claude/
+
+# MATLAB outputs of the servo-hydraulic scripts (created next to SCRIPT/)
+projects/*/code/FIGURES/
+projects/*/code/DATAS/
