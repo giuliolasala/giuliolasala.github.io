@@ -7,10 +7,13 @@ context: DTU · 41316 Advanced CFD
 date_label: September 2025
 team: Group of 4, with Riccardo Padoan, Valentino Radrizzani and Valentino Rossi
 tools: [STAR-CCM+, DFBI, Mesh morphing, Overset mesh]
-order: 12
+order: 4
 cover: images/cover-viv-wake.png
 math: true
+category: cfd
+key_result: "Smaller gap, stronger lock-in: a mean amplitude of about 1.3D at S = 0.25D against 0.6D at S = 1.5D."
 ---
+
 
 ## Problem
 
@@ -57,7 +60,7 @@ The cylinder locks in with the vortex shedding and settles into a large quasi-pe
 **Morphing or overset?** Both worked at $$S = 1.5D$$. Morphing gave smoother force histories, while overset introduced small irregularities from the donor–acceptor interpolation at the patch boundary. At $$S = 0.25D$$ the overset patch overlapped the background mesh too much in the narrow gap and became unreliable. Overset was cheaper per time step (about 2 s), while morphing slowed down at the small gap.
 
 <figure>
-  <img src="images/overset-cell-types.png" alt="Overset cell types near the interface: active, acceptor and inactive cells">
+  <img src="images/overset-cell-types-v2.png" alt="Overset cell types near the interface: active, acceptor and inactive cells">
   <figcaption>Overset cell types near the interface: active cells, a band of acceptor cells and inactive cells after hole cutting.</figcaption>
 </figure>
 
@@ -65,6 +68,14 @@ The cylinder locks in with the vortex shedding and settles into a large quasi-pe
   <img src="images/solver-time.png" alt="Solver elapsed time per time step for morphing and overset at the two gaps">
   <figcaption>Wall-clock time per time step for the four cases.</figcaption>
 </figure>
+
+## My role
+
+I carried out the simulation work: geometry and meshes, the morphing and overset setups, the spring tuning, all the runs and the post-processing. Riccardo Padoan wrote the report from these results.
+
+## Limitations
+
+2D laminar simulations at Re = 1000 with a single mass ratio: three-dimensional effects and wake turbulence are not captured, and the overset results at the small gap are not reliable.
 
 ## What I learned
 

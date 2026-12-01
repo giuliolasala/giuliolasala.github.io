@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Servo-hydraulic actuator for vehicle dynamic testing
-summary: State-space modelling and control of a servo-hydraulic actuator for a road simulator, from the servo-valve dynamics to a cylinder carrying a quarter-car payload, with pole placement, PD and LQR controllers.
+summary: State-space modelling and control of a servo-hydraulic actuator for a road simulator, from the servo-valve dynamics to a cylinder carrying a quarter-car payload, with PD and LQR controllers.
 card: State-space models and LQR control of a servo-valve and cylinder that shake a quarter-car on a road simulator.
 context: DTU · 41563 Fluid Power and Motion Control
 date_label: May 2026
@@ -13,7 +13,10 @@ math: true
 links:
   - label: Source code (MATLAB)
     url: https://github.com/giuliolasala/giuliolasala.github.io/tree/main/projects/servo-hydraulic-actuator/code
+category: mechanical
+key_result: "Full-state LQR tracks the reference within the ±10 V limit; with the car mounted, the actuator follows up to about 1.4 Hz (−3 dB), above the 1.3 Hz ride mode."
 ---
+
 
 ## Problem
 
@@ -22,7 +25,7 @@ Road simulators use servo-hydraulic actuators to reproduce the vertical motion a
 ## Method
 
 1. **Servo valve**: a second-order state-space model of the spool, identified from catalogue frequency-response data (MOOG valves) as a function of supply pressure.
-2. **Valve control**: eight MOOG 79 series configurations compared in open loop, then pole placement to cut the rise time of the slowest valve and the overshoot of the most oscillatory one.
+2. **Valve control**: eight MOOG 79 series configurations compared in open loop.
 3. **Hydraulic cylinder**: nonlinear pressure–flow and mechanical equations, static operating points, and a linearised model checked against the nonlinear one.
 4. **Coupled actuator**: a Bosch Rexroth CGH1 125/70 cylinder with a MOOG 79 valve at 210 bar, a six-state linear model; eigenvalue sweeps over area, stroke and supply pressure.
 5. **Control**: PD feedback on piston position and full-state LQR.
@@ -31,11 +34,6 @@ Road simulators use servo-hydraulic actuators to reproduce the vertical motion a
 <figure>
   <img src="images/servo-valve-bode.png" alt="Bode diagram of the servo-valve model for supply pressures from 50 to 210 bar">
   <figcaption>Servo-valve frequency response: higher supply pressure raises the bandwidth.</figcaption>
-</figure>
-
-<figure>
-  <img src="images/pole-placement.png" alt="Open-loop and pole-placement step responses of the spool for rise-time and overshoot reduction">
-  <figcaption>Pole placement on the servo valve: faster rise (left) and lower overshoot (right) than open loop.</figcaption>
 </figure>
 
 ## Results
@@ -74,5 +72,9 @@ Road simulators use servo-hydraulic actuators to reproduce the vertical motion a
 ## Limitations
 
 The models are linear around operating points. Large or fast tests would need pressure and spool saturation, cavitation, leakage, friction and nonlinear valve flow.
+
+## What I learned
+
+Feedback on the full state does far more than tuning gains on position alone, and a linear model is only as good as the range it was linearised for.
 
 <p class="note">Individual project, DTU course 41563. Valve and cylinder data from MOOG and Bosch Rexroth catalogues.</p>

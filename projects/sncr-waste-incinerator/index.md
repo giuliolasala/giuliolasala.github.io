@@ -7,13 +7,16 @@ context: DTU · 28244 Combustion and High Temperature Processes
 date_label: October 2025
 team: Individual project
 tools: [MATLAB, Chemical kinetics, Stiff ODEs, Plug-flow reactor, Constrained optimisation]
-order: 4
+order: 6
 cover: images/cover-sysav.jpg
 math: true
 links:
   - label: Source code (MATLAB)
     url: https://github.com/giuliolasala/giuliolasala.github.io/tree/main/projects/sncr-waste-incinerator/code
+category: combustion
+key_result: "A three-step ammonia dosing law reduces NO by about 68% with a mean NH₃ slip of 11.6 ppm."
 ---
+
 
 ## Problem
 
@@ -23,10 +26,9 @@ The SYSAV plant in Malmö burns about 13 t/h of municipal waste, about 40 MW of 
 
 ## Model
 
-- **Chemistry**: the two-step global mechanism of Brouwer et al. (1996): NH₃ + NO → N₂ + products, and the competing NH₃ + O₂ → NO + products, both with modified Arrhenius rates $$k = A\,T^n e^{-E_a/RT}$$.
-- **Reactor**: isothermal plug flow at 1 atm, with instant mixing of the ammonia at the injection point; the species balances form a stiff ODE system solved with `ode15s`.
-- **Inlet gas**: flue-gas composition from a combustion balance of the waste (C, H, O and moisture content) at an excess-air ratio of 1.5.
-- **Validation**: the model reproduces the temperature window of plug-flow reactor experiments from the literature, with the minimum NO between about 1130 and 1230 K.
+- **Chemistry and reactor**: the two-step global mechanism of Brouwer et al. (1996), NO reduction against NH₃ oxidation, in an isothermal plug flow solved as a stiff ODE system (`ode15s`).
+- **Inlet gas**: flue-gas composition from a combustion balance of the waste at an excess-air ratio of 1.5.
+- **Validation**: the model reproduces the temperature window of literature plug-flow experiments, with the minimum NO between about 1130 and 1230 K.
 
 <figure>
   <img src="images/model-validation-orig.png" alt="Outlet NO against temperature for three ammonia-to-NO ratios, with the optimal temperature window marked">
@@ -58,14 +60,7 @@ The measured furnace temperature fluctuates between 860 and 960 °C within minut
   <figcaption>Measured furnace temperature at the injection level over about three hours of operation.</figcaption>
 </figure>
 
-The temperature distribution was split into 20 bins and the optimal β was found for each one under the slip limit.
-
-<figure>
-  <img src="images/beta-star-per-bin.png" alt="Optimal ammonia ratio for each temperature bin, rising in steps from 0.5 to 2.0">
-  <figcaption>Optimal β for each temperature bin under the 15 ppm slip limit.</figcaption>
-</figure>
-
-The result was condensed into a three-step law β(T) that a plant control system can apply. The step positions and levels were optimised to maximise the expected NO reduction weighted by how often each temperature occurs.
+The temperature distribution was split into 20 bins and the optimal β was found for each one under the 15 ppm slip limit, rising in steps from 0.5 to 2.0. The result was condensed into a three-step law β(T) that a plant control system can apply. The step positions and levels were optimised to maximise the expected NO reduction weighted by how often each temperature occurs.
 
 <figure>
   <img src="images/piecewise-beta.png" alt="Measured temperature distribution with the segment boundaries, and the resulting three-step ammonia dosing law">
@@ -90,5 +85,9 @@ Higher β always removes more NO, but at low temperature the extra ammonia does 
 ## Limitations
 
 Two global reactions, isothermal plug flow and perfect mixing make this a screening model: it predicts trends and good operating ranges rather than exact emissions. Mixing of the ammonia jet and temperature measurement errors are the main uncertainties.
+
+## What I learned
+
+A screening model is most useful when it answers an operating question: here, where to inject the ammonia and how much to dose as the furnace temperature moves.
 
 <p class="note">The operating data of the SYSAV plant were provided with DTU course 28244. Cover photo: Sysav (press image).</p>

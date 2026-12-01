@@ -10,7 +10,10 @@ tools: [MATLAB, Shaft design, Fatigue, Rolling bearings, DIN 3990]
 order: 15
 cover: images/cover-shaft.png
 math: true
+category: mechanical
+key_result: "Shafts and bearings verified (minimum static safety factor 4.85, bearing life 66,700 h against 50,000 h); the DIN check flagged the helical stage for redesign."
 ---
+
 
 ## Problem
 
@@ -40,21 +43,44 @@ The gearbox of a wind turbine raises the slow rotor speed to the speed of the ge
 
 ## Results
 
-**Shafts.** Both shafts are statically verified, with minimum safety factors of 4.85 for the high-speed shaft and 17.4 for the other. All critical sections also pass the fatigue check for infinite life; the lowest fatigue safety factor is 1.57.
+**Shafts.** Both shafts are statically verified, with minimum safety factors of 4.85 for the high-speed shaft and 17.4 for the other. The fatigue check was run at every critical section (shoulders, grooves, gear seat) on the FKM Haigh diagram: all of them pass for infinite life, the lowest safety factor being 1.57.
 
 <figure>
-  <img src="images/shaft1-bending-moment.png" alt="Resultant bending moment along shaft 1 with a peak at the gear seat">
-  <figcaption>Resultant bending moment along shaft 1.</figcaption>
+  <img src="images/fatigue-sections.png" alt="High-speed shaft with the critical sections S1 to S5 marked between bearings A and B">
+  <figcaption>Critical sections of the high-speed shaft checked for fatigue.</figcaption>
 </figure>
 
 <figure>
-  <img src="images/shaft1-equivalent-stress.png" alt="Equivalent stress along shaft 1">
-  <figcaption>Equivalent stress along shaft 1, used for the static safety factor.</figcaption>
+  <img src="images/haigh-diagram.png" alt="FKM Haigh diagram with the working point of one section inside the fatigue limit">
+  <figcaption>FKM Haigh diagram of one section: the working point lies inside the fatigue limit.</figcaption>
 </figure>
 
-**Bearings.** All three bearings exceed the required life. The weakest one reaches about 66,700 hours under the variable-load spectrum, above the 50,000 h requirement.
+**Bearings.** The turbine does not run at full power all the time, so the bearing life was computed on a load spectrum of four wind conditions combined with Miner's rule. All bearings exceed the required life; the weakest reaches about 66,700 hours against 50,000 h.
 
-**Gears.** The DIN check exposed a weak point: the wheel passes for surface fatigue, but the pinion does not pass for either bending or pitting. A symmetric profile shift did not solve the problem, so the design needs a wider face or a larger pinion.
+<figure>
+  <img src="images/load-spectrum.png" alt="Generator power and speed against wind speed with four working conditions and their share of time">
+  <figcaption>Load spectrum: four working conditions with their share of operating time.</figcaption>
+</figure>
+
+<figure>
+  <img src="images/bearing-assembly.png" alt="Section of the bearing arrangement of the output shaft with the numbered components">
+  <figcaption>Bearing arrangement of the output shaft.</figcaption>
+</figure>
+
+**Gears.** The DIN 3990 check is where the design falls short. Only the wheel passes for surface fatigue; both gears fail the bending check (safety factors 0.77 and 0.93 against 1.8) and the pinion also fails pitting (0.56 against 1.4). A symmetric profile shift only moves the margin from one gear to the other, so the report recommends a wider face for both gears.
+
+<figure>
+  <img src="images/gear-stage.png" alt="Gearbox section with the helical wheel and pinion highlighted and the gear data">
+  <figcaption>The helical stage checked against DIN 3990.</figcaption>
+</figure>
+
+## My role
+
+Simone Kodra calculated the bearing reactions, the gear kinematics and the fatigue verification. I did the static design of the shafts, the gear and bearing calculations, and all the plots.
+
+## Limitations
+
+Only the second stage of the gearbox was verified, with standard-based analytical methods and no finite-element check; the helical stage still needs a redesign.
 
 ## What I learned
 

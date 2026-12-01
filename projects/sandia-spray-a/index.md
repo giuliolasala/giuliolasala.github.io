@@ -11,7 +11,10 @@ featured: true
 order: 3
 cover: images/cover-vortex.png
 math: true
+category: cfd
+key_result: "Liquid length (about 10 mm) and vapour penetration match the Sandia measurements; the reduced mechanism ignites at 0.31 ms against 0.41 ms measured."
 ---
+
 
 ## Problem
 
@@ -66,8 +69,16 @@ Ignition was defined as the time when the maximum gas temperature reaches 2000 K
   <figcaption>Maximum gas temperature for the reduced (Yao54) and global mechanisms, with the ignition times and the measured value.</figcaption>
 </figure>
 
+## My role
+
+I set up and ran all the simulations, from the mesh and the spray and turbulence models to the sensitivity study and the reacting case, and did the post-processing. Riccardo Padoan wrote the report from these results.
+
+## Limitations
+
+RANS with the standard k–ε model smooths the turbulent mixing that controls the vapour front, and both chemistry models ignite earlier than measured. The setup was validated on a single operating condition.
+
 ## What I learned
 
 The validation depends as much on the modelling choices as on the physics: a single turbulence constant or the near-nozzle mesh can move the vapour front by several millimetres. Checking each choice against data, one at a time, is what makes the final setup credible.
 
-<p class="note">Group project with Riccardo Padoan for DTU course 41316 Advanced CFD. Experimental data: Engine Combustion Network, Sandia National Laboratories. The simulation files are not included.</p>
+<p class="note">Pair project with Riccardo Padoan, DTU course 41316 Advanced CFD. Experimental data: Engine Combustion Network, Sandia National Laboratories. Simulation files are not included.</p>

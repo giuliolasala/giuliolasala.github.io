@@ -7,10 +7,13 @@ context: DTU · 41417 Digitalization of Thermal Energy Technologies
 date_label: December 2025
 team: Group of 5, with Trausti Lúkas Adamsson, Örvar Ernir Elvarsson, Orri Freyr Ingimundarson and Salvatore Specchia
 tools: [Dymola, Modelica, ThermoFluidStream, EES, Python]
-order: 11
-cover: images/cover-chiller-model.png
+order: 13
+cover: images/cover-chiller-cycle.png
 math: true
+category: energy
+key_result: "Evaporator fouling stays invisible in the controlled temperatures and shows up as a lower evaporating pressure and a higher compressor work."
 ---
+
 
 ## Problem
 
@@ -59,8 +62,16 @@ Fouling of a chiller evaporator builds up slowly and is hidden by the control sy
   <figcaption>Compressor work for the three fouling levels.</figcaption>
 </figure>
 
-## Limitations and next steps
+## My role
+
+I contributed to the concept of the study and implemented the fouling model in Dymola, rewriting the heat-exchanger component so that its wall resistance grows over time.
+
+## Limitations
 
 The compressor model needs a better calibration before absolute power and COP can be trusted. With that, validation on more datasets and residual-based estimation, the same model could become the core of a predictive-maintenance service.
+
+## What I learned
+
+A model is worth most where measurements cannot go: here it isolated a fault that the controllers hide.
 
 <p class="note">Group project, DTU course 41417, with Trausti Lúkas Adamsson, Örvar Ernir Elvarsson, Orri Freyr Ingimundarson and Salvatore Specchia. Operating data: ASHRAE research project 1043-RP.</p>

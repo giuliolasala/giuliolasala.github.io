@@ -11,7 +11,10 @@ featured: true
 order: 1
 cover: images/cover-mach-v3.png
 math: true
+category: cfd
+key_result: "Isentropic efficiency raised from 0.9700 to 0.9747, a 15.7% cut of the residual loss, with mass flow and outlet angle kept on target."
 ---
+
 
 ## Problem
 
@@ -41,43 +44,71 @@ The stator is the most critical component. It takes the main pressure drop, sets
 
 ## Results
 
-The best optimised design raised the isentropic efficiency indicator from 0.9700 for the baseline to 0.9747, a 15.7% reduction of the residual loss factor $$\zeta = 1 - \eta_{is}$$. The penalised objective improved from 0.9422 for the best design of experiments sample to 0.9500. The mass flow ratio stayed within 0.02% of its target and the outlet angle deviation below 0.03%.
+### Efficiency
+
+The best optimised design raised the isentropic efficiency indicator from 0.9700 for the baseline to 0.9747, a 15.7% reduction of the residual loss factor $$\zeta = 1 - \eta_{is}$$. Almost every geometry proposed by the optimiser beat both the baseline and the best sample of the initial design of experiments.
 
 <figure>
-  <img src="images/geometry-comparison-v2.png" alt="Baseline, best DOE and best optimised blade contours overlapped">
-  <figcaption>Baseline, best sampled design and optimised blade: the changes are local and concentrated on the suction side.</figcaption>
+  <img src="images/loss-factor-v2.png" alt="Loss factor of every geometry evaluated in CFD during the Bayesian optimisation, and its reduction relative to the baseline">
+  <figcaption>Loss factor of each CFD-evaluated candidate (top) and its reduction relative to the baseline (bottom).</figcaption>
 </figure>
+
+### Objective
+
+The penalised objective, which combines efficiency with the outlet-angle and mass-flow penalties, improved from 0.9422 for the best design-of-experiments sample to 0.9500 within 50 Bayesian optimisation iterations.
+
+<figure>
+  <img src="images/bo-convergence-v2.png" alt="Best CFD objective found so far against Bayesian optimisation iteration, above the baseline and initial sampling lines">
+  <figcaption>Best CFD-validated objective over the 50 iterations, against the baseline and the best initial sample.</figcaption>
+</figure>
+
+### Constraints
+
+The gain does not come at the cost of the operating point: in the best design the mass flow ratio stays within 0.02% of its target and the outlet-angle deviation below 0.03%.
+
+<figure>
+  <img src="images/constraint-violation.png" alt="Outlet angle and mass flow constraint violations for each Bayesian optimisation iteration, with the tolerance lines">
+  <figcaption>Outlet-angle and mass-flow deviations of each candidate, with their tolerances.</figcaption>
+</figure>
+
+### Geometry and flow
 
 The optimised blade keeps the global flow topology. The gain comes from localised changes of the suction side, and the density-gradient field shows weaker shock reflections downstream of the trailing edge.
 
 <figure>
+  <img src="images/geometry-comparison-v2.png" alt="Baseline, best DOE and best optimised blade contours overlapped">
+  <figcaption>Baseline, best sampled and optimised blade: the changes are local, on the suction side.</figcaption>
+</figure>
+
+<figure>
   <img src="images/density-gradient-comparison-v2.png" alt="Density-gradient fields around the blades for the baseline and the optimised design">
-  <figcaption>Density gradient, a numerical schlieren image, for the baseline and the optimised blade.</figcaption>
+  <figcaption>Density gradient (numerical schlieren) for the baseline and the optimised blade.</figcaption>
 </figure>
 
-The surrogates also learned during the optimisation: the cross-validated R² of the efficiency and outlet-angle models rose from 0.66 and 0.76 to 0.92 and 0.91.
+### Surrogate models
+
+The surrogates also learned during the optimisation: the cross-validated R² of the efficiency and outlet-angle models rose from 0.66 and 0.76 to 0.92 and 0.91. The predictions for the new BO candidates fall mostly within ±0.25% of the CFD values.
 
 <figure>
-  <img src="images/bo-convergence-v2.png" alt="Best CFD objective found so far against Bayesian optimisation iteration, above the baseline and initial sampling lines">
-  <figcaption>Best CFD-validated objective over the 50 Bayesian optimisation iterations, compared with the baseline and the best design of experiments sample.</figcaption>
-</figure>
-
-<figure>
-  <img src="images/loss-factor-v2.png" alt="Loss factor of every geometry evaluated in CFD during the Bayesian optimisation, and its reduction relative to the baseline">
-  <figcaption>Loss factor of each CFD-evaluated candidate (top) and its reduction relative to the baseline (bottom): almost every candidate beats both the baseline and the best design of experiments sample.</figcaption>
+  <img src="images/eta-parity-v2.png" alt="Parity plot of efficiency predicted by the Gaussian process against CFD for the BO candidates">
+  <figcaption>Predicted against CFD efficiency for the Bayesian optimisation candidates.</figcaption>
 </figure>
 
 <figure>
-  <img src="images/eta-parity-v2.png" alt="Parity plot of efficiency predicted by the Gaussian process against CFD values, mostly within half a percent">
-  <figcaption>Efficiency predicted by the Gaussian process model against CFD, with ±0.25% and ±0.5% bands.</figcaption>
+  <img src="images/surrogate-cv-parity-final.png" alt="Cross-validated parity plot of the final efficiency surrogate trained on design of experiments and optimisation data">
+  <figcaption>Cross-validated efficiency predictions of the final surrogate, trained on all CFD data.</figcaption>
 </figure>
 
-## My contribution
+## My role
 
 The baseline nozzle contour from the method of characteristics and the barotropic thermodynamic model were the starting point of the project. I developed the whole simulation and optimisation framework on top of them: the throat-scaled B-spline parametrisation of the blade, the automated ANSYS Workbench and Fluent pipeline for geometry, meshing and RANS simulations, the Gaussian process surrogates, and the sequential Bayesian optimisation loop with adaptive retraining.
 
-## Limitations and next steps
+## Limitations
 
 The result is a CFD-validated local improvement under the chosen parametrisation and barotropic assumptions, not a global optimum. Natural extensions are other exit Mach numbers, trailing-edge thicknesses and working fluids, a larger design space with a minimum-thickness constraint, and constrained Bayesian optimisation.
 
-<p class="note">The code and data of the thesis belong to the research project and are not published here.</p>
+## What I learned
+
+How to make an expensive CFD loop affordable: automate every step, let a surrogate with honest uncertainty choose where to spend the next simulation, and confirm every promising design in CFD before trusting it.
+
+<p class="note">Thesis carried out at DTU Construct, Section of Thermal Energy, within the Training42Phase project. The code and data of the thesis belong to the research project and are not published here.</p>

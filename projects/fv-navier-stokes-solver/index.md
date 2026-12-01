@@ -14,7 +14,10 @@ math: true
 links:
   - label: Source code (MATLAB)
     url: https://github.com/giuliolasala/giuliolasala.github.io/tree/main/projects/fv-navier-stokes-solver/code
+category: numerical
+key_result: "Second-order accuracy verified for every operator; centreline velocities match the Bruneau and Saad benchmark at Re = 1000."
 ---
+
 
 ## Problem
 
@@ -70,7 +73,7 @@ On the finest grid the infinity-norm errors are about $$10^{-3}$$ for the veloci
 
 ## Performance
 
-Reusing the LU factorisation of the Poisson matrix cut the cost of the pressure solve on every grid tested. On the finest grid of the efficiency study (81 × 81 cells) the run time dropped from 44.8 s to 3.3 s, a speed-up of 13.5; the average over all grids was about 10.
+The Poisson matrix does not change in time, so it is factorised once and reused. On an 81 × 81 grid this cut the run time from 44.8 s to 3.3 s, a speed-up of 13.5.
 
 <figure>
   <img src="images/lu-speedup.png" alt="Speed-up of the LU-reuse strategy growing with the number of cells">
@@ -80,5 +83,9 @@ Reusing the LU factorisation of the Poisson matrix cut the cost of the pressure 
 ## Limitations
 
 Explicit Euler time stepping is simple and well suited to verification, but it is only conditionally stable: the time step shrinks quickly as the grid is refined or the Reynolds number increases. An implicit or semi-implicit scheme would be the natural next step.
+
+## What I learned
+
+Verifying each discrete operator on its own, before running the full solver, made errors easy to isolate; at Re = 1000 the accuracy is then set by the grid, not by the code.
 
 <p class="note">Helper functions for mesh generation, polynomial fitting and plotting, and a small reference solution, were provided by Prof. Harry B. Bingham for DTU course 41317; everything else in the code was written by me. Benchmark data: Bruneau and Saad, <em>Computers &amp; Fluids</em>, 2006.</p>

@@ -7,10 +7,13 @@ context: DTU · 41316 Advanced CFD
 date_label: November 2025
 team: Pair project with Riccardo Padoan
 tools: [STAR-CCM+, γ–Reθ transition model, Adjoint solver, Mesh morphing]
-order: 13
-cover: images/cover-airfoil.png
+order: 5
+cover: images/cover-airfoil-v2.png
 math: true
+category: cfd
+key_result: "Adjoint shape optimisation raised the lift-to-drag ratio from about 42 to 61 (+45%)."
 ---
+
 
 ## Problem
 
@@ -73,5 +76,17 @@ Lift rises after each cycle while drag stays almost constant, and $$C_L/C_D$$ go
   <img src="images/optimised-trailing-edge.png" alt="Mesh near the trailing edge of the optimised airfoil showing the deflected trailing edge">
   <figcaption>Trailing edge of the optimised geometry.</figcaption>
 </figure>
+
+## My role
+
+I set up and ran all the simulations, including the mesh study, the transition cases and the automated adjoint loop, and did the post-processing. Riccardo Padoan wrote the report from these results.
+
+## Limitations
+
+2D steady RANS at a single Reynolds number. The optimisation targeted one angle of attack, and the deflected trailing edge was not checked off-design or for manufacturability.
+
+## What I learned
+
+On a wind-turbine airfoil, transition modelling changes the predicted drag by tens of percent; and adjoint sensitivities point straight at where the geometry matters, here the trailing edge.
 
 <p class="note">Pair project with Riccardo Padoan, DTU course 41316. Simulations in Siemens STAR-CCM+; simulation files are not available. Reference data: AVATAR project, <em>Investigation of wavy surface blade sections</em>.</p>

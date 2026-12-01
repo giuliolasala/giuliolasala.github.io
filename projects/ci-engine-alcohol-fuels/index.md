@@ -10,7 +10,10 @@ tools: [MATLAB, Cylinder-pressure analysis, Heat release, NOx emissions]
 order: 10
 cover: images/cover-ci-engine.jpg
 math: true
+category: combustion
+key_result: "Retarding the injection trades work for NOx; lean operation lowers NOx in the exhaust but raises brake-specific NOx up to about 24 g/kWh."
 ---
+
 
 ## Problem
 
@@ -62,4 +65,16 @@ The main lesson of the λ sweep is that NOx concentration and brake-specific NOx
   <figcaption>Brake-specific NOx against λ: lean operation looks clean in the exhaust but not per unit of useful work.</figcaption>
 </figure>
 
-<p class="note">Pair project with Max Hardwicke, DTU course 41346. We built the processing code together; in the report I wrote the air–fuel ratio section and the code appendix. The measurements were taken in the DTU engine laboratory; raw data are not published. Photos taken by us in the laboratory.</p>
+## My role
+
+I wrote the first version of the data-processing code, which Max Hardwicke then reviewed, and in the report the section on the air–fuel ratio and the appendices.
+
+## Limitations
+
+One engine speed and one intake condition; among the emissions only NOx was analysed, and λ is reconstructed from a carbon balance on the exhaust.
+
+## What I learned
+
+Concentrations and brake-specific emissions can tell opposite stories: judging an operating strategy needs both, normalised by the useful work.
+
+<p class="note">Pair project with Max Hardwicke, DTU course 41346. Measurements from the DTU engine laboratory; raw data are not published. Photos taken by us in the laboratory.</p>

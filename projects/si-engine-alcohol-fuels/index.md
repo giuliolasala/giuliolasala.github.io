@@ -8,9 +8,12 @@ date_label: June 2026
 team: Pair project with Max Hardwicke
 tools: [MATLAB, Cylinder-pressure analysis, Heat release, Exhaust emissions]
 order: 8
-cover: images/cover-si-engine.jpg
+cover: images/cover-si-engine-v2.jpg
 math: true
+category: combustion
+key_result: "The alcohol fuels ran up to a compression ratio of 12 against 8 for petrol, with methanol reaching an indicated efficiency above 0.40."
 ---
+
 
 ## Problem
 
@@ -32,35 +35,48 @@ The engine control unit of a spark-ignition engine sets a few parameters that de
 **Compression ratio.** All performance indicators rise with compression ratio. The alcohols resist knock better, so they could run up to a compression ratio of 12 against 8 for petrol, and methanol reached the highest indicated efficiency, above 0.40.
 
 <figure>
-  <img src="images/si-compression-ratio.png" alt="BMEP, IMEP, brake and indicated efficiency against compression ratio for petrol, ethanol and methanol">
+  <img src="images/si-compression-ratio-py.png" alt="BMEP, IMEP, brake and indicated efficiency against compression ratio for petrol, ethanol and methanol">
   <figcaption>BMEP, IMEP, brake efficiency and indicated efficiency against compression ratio for the three fuels.</figcaption>
 </figure>
 
 **Ignition timing.** Work output and efficiency peak at an intermediate spark advance, around −10 to −20 CAD. Igniting too early makes the piston compress burning gas; igniting too late wastes the expansion stroke.
 
 <figure>
-  <img src="images/si-ignition-timing.png" alt="BMEP, IMEP, brake and indicated efficiency against ignition timing for the three fuels">
+  <img src="images/si-ignition-timing-py.png" alt="BMEP, IMEP, brake and indicated efficiency against ignition timing for the three fuels">
   <figcaption>Performance against ignition timing: the best work output lies between the two extremes.</figcaption>
 </figure>
 
 **Air–fuel ratio.** Leaning the mixture lowers the work per cycle for all fuels. Brake efficiency is highest at slightly lean conditions and then falls as combustion slows down; ethanol and methanol keep a good efficiency over a wider range of $$\lambda$$ than petrol.
 
 <figure>
-  <img src="images/si-lambda-performance.png" alt="BMEP, IMEP, brake and indicated efficiency against lambda for the three fuels">
+  <img src="images/si-lambda-performance-py.png" alt="BMEP, IMEP, brake and indicated efficiency against lambda for the three fuels">
   <figcaption>Performance against the air–fuel equivalence ratio λ.</figcaption>
 </figure>
 
 The emissions show the same trade-off: rich mixtures give high CO, the NO peak sits at slightly lean conditions, and very lean operation reduces NO but increases incomplete-combustion products such as unburned fuel.
 
 <figure>
-  <img src="images/si-lambda-emissions.png" alt="Brake-specific fuel slip, CO, NO, NO2, CH2O and exhaust temperature against lambda">
+  <img src="images/si-lambda-emissions-py.png" alt="Brake-specific fuel slip, CO, NO, NO2, CH2O and exhaust temperature against lambda">
   <figcaption>Brake-specific emissions and exhaust temperature against λ.</figcaption>
 </figure>
 
 **Load.** Raising the intake pressure increases the trapped mass, so BMEP and efficiency grow, while the losses take a smaller share of the fuel energy.
 
+<figure>
+  <img src="images/si-load-py.png" alt="BMEP, IMEP, brake and indicated efficiency against load for the three fuels">
+  <figcaption>Performance against load for the three fuels.</figcaption>
+</figure>
+
+## My role
+
+I wrote the first version of the data-processing code, which Max Hardwicke then reviewed, and in the report the sections on the air–fuel ratio and on load, and the appendices.
+
+## Limitations
+
+Tests at a single engine speed of 1100 rpm. The apparent heat release is sensitive to noise in the pressure trace, so the conclusions rest mainly on integral quantities such as IMEP, efficiency and emissions.
+
 ## What I learned
 
 How to go from raw test-bench signals to engine indicators that can be trusted: aligning and correcting pressure traces, separating indicated and brake quantities, and checking each result against an energy balance before interpreting it.
 
-<p class="note">Pair project with Max Hardwicke, DTU course 41346. We built the processing code together; in the report I wrote the air–fuel ratio and load sections and the code appendix. The measurements were taken in the DTU engine laboratory; raw data are not published. Photos taken by us in the laboratory.</p>
+<p class="note">Pair project with Max Hardwicke, DTU course 41346. Measurements from the DTU engine laboratory; raw data are not published. Photos taken by us in the laboratory.</p>

@@ -8,9 +8,12 @@ date_label: June 2026
 team: Pair project with Max Hardwicke
 tools: [MATLAB, Heat release, Signal processing, FFT]
 order: 9
-cover: images/cover-hcci-engine.jpg
+cover: images/cover-hcci-engine-v2.jpg
 math: true
+category: combustion
+key_result: "The best work and efficiency lie in a window of moderate stratification, with an indicated efficiency above 0.5 at λ = 6."
 ---
+
 
 ## Problem
 
@@ -23,7 +26,7 @@ Homogeneous-charge compression ignition (HCCI) can combine high efficiency with 
 - **Processing**: cylinder pressure at 0.1 CAD resolution, low-pass filtered and TDC-corrected; relative heat release computed by subtracting the motored trace; IMEP of the test cylinder from the torque difference with the motored diesel cylinder; knock isolated as the difference between the raw and the filtered pressure and analysed with an FFT.
 
 <figure>
-  <img src="images/setup-hcci.jpg" alt="Modified two-cylinder BUKH engine on the test bench, with dynamometer and instrumentation">
+  <img src="images/setup-hcci-v2.jpg" alt="Modified two-cylinder BUKH engine on the test bench, with dynamometer and instrumentation">
   <figcaption>The modified BUKH engine on the test bench.</figcaption>
 </figure>
 
@@ -62,4 +65,16 @@ At high speed and lean mixture the homogeneous region burns weakly and late, and
   <figcaption>A knocking cycle at 900 rpm: raw and low-pass filtered pressure, and the isolated knock signal.</figcaption>
 </figure>
 
-<p class="note">Pair project with Max Hardwicke, DTU course 41346. We built the processing code together; in the report I wrote the sections on efficiency and work and on knock. The measurements were taken in the DTU engine laboratory; raw data are not published. Photos taken by us in the laboratory.</p>
+## My role
+
+I wrote the first version of the data-processing code, which Max Hardwicke then reviewed, and in the report the sections on work and efficiency and on knock, and the appendices.
+
+## Limitations
+
+One fuel (n-heptane) and two air–fuel ratios. The link between the knock frequencies and the acoustic modes of the piston bowl rests on a simple estimate, not on a measurement.
+
+## What I learned
+
+How much can be read from cylinder pressure alone: heat-release maps, torque-based work and the high-frequency content of a single knocking cycle.
+
+<p class="note">Pair project with Max Hardwicke, DTU course 41346. Measurements from the DTU engine laboratory; raw data are not published. Photos taken by us in the laboratory.</p>

@@ -5,17 +5,34 @@ layout: default
 <section class="hero">
   <h1>{{ site.author.name }}</h1>
   <p class="tagline">{{ site.tagline }}</p>
-  <p class="about">MSc student in Mechanical Engineering at Politecnico di Torino, graduating in December 2026, with a year at the Technical University of Denmark (DTU) as an Erasmus+ student. My master's thesis, carried out at DTU, applies CFD and Bayesian optimisation to the shape of supersonic stator blades for two-phase turbines. This page collects selected projects in CFD, combustion, numerical methods and machine design, with summaries, figures and, where possible, the source code.</p>
+  <p class="about">MSc in Mechanical Engineering at Politecnico di Torino (graduation on 11 December 2026), with a year at the Technical University of Denmark (DTU) as an Erasmus+ student. My master's thesis, carried out at DTU, applies CFD and Bayesian optimisation to the shape of supersonic stator blades for two-phase turbines. This page collects selected projects in CFD, combustion, numerical methods, energy systems and mechanical design, with summaries, figures and, where possible, the source code.</p>
 </section>
 
+<nav class="toc" aria-label="Project sections">
+  <a href="#featured">Featured</a>
+  {% for s in site.data.sections %}<a href="#{{ s.id }}">{{ s.title }}</a>{% endfor %}
+</nav>
+
 <section id="projects">
-  <h2 class="section-title">Featured</h2>
+  <div class="section-banner" id="featured">
+    <h2>Featured</h2>
+    <p>Three projects that best show how I work: my master's thesis and two CFD projects from DTU.</p>
+  </div>
   <div class="grid grid-featured">
     {% for p in projects %}{% if p.featured %}{% include project-card.html p=p %}{% endif %}{% endfor %}
   </div>
 
-  <h2 class="section-title">More projects</h2>
-  <div class="grid">
-    {% for p in projects %}{% unless p.featured %}{% include project-card.html p=p %}{% endunless %}{% endfor %}
+  {% for s in site.data.sections %}
+  {% assign group = projects | where: "category", s.id %}
+  {% assign others = group | where_exp: "p", "p.featured != true" %}
+  {% if others.size > 0 %}
+  <div class="section-banner" id="{{ s.id }}">
+    <h2>{{ s.title }}</h2>
+    <p>{{ s.blurb }}</p>
   </div>
+  <div class="grid">
+    {% for p in others %}{% include project-card.html p=p %}{% endfor %}
+  </div>
+  {% endif %}
+  {% endfor %}
 </section>

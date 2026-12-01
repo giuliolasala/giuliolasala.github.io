@@ -1,0 +1,15 @@
+- id: cfd
+  title: CFD
+  blurb: "Flow simulation in STAR-CCM+: moving meshes, transition modelling and adjoint optimisation."
+- id: combustion
+  title: Combustion and engines
+  blurb: "Kinetic models of industrial combustion and engine-test campaigns analysed from cylinder pressure."
+- id: numerical
+  title: Numerical methods
+  blurb: "Discretisation schemes and solvers written from scratch, with verification against known solutions."
+- id: energy
+  title: Energy systems
+  blurb: "System-level models of a chiller and of a green-ammonia plant."
+- id: mechanical
+  title: Mechanical design and control
+  blurb: "Machine design, structural verification and servo-hydraulic control."

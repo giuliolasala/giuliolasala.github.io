@@ -10,11 +10,14 @@ tools: [SolidWorks, Ansys, Leaf-spring theory, On-site survey]
 order: 17
 cover: images/cover-tram-spring.jpg
 math: true
+category: mechanical
+key_result: "The semi-elliptical model comes within 14% of the nominal stiffness, and the finite-element result within 0.4% of the semi-elliptical value."
 ---
+
 
 ## Problem
 
-The Associazione Torinese Tram Storici is restoring a historic Turin tram with 2700-series bogies. To rebuild or replace its suspension, the leaf springs had to be known in detail: their geometry, their material and above all their stiffness. The thesis started from the real springs and the original drawings to build 3D models and check how well simple formulas predict their stiffness.
+The Associazione Torinese Tram Storici is restoring a historic Turin tram, with 2700-series bogies and 500- and 600-series car bodies. The primary and secondary leaf springs sit on the bogies. To rebuild or replace its suspension, the leaf springs had to be known in detail: their geometry, their material and above all their stiffness. The thesis started from the real springs and the original drawings to build 3D models and check how well simple formulas predict their stiffness.
 
 ## Survey and models
 
@@ -33,11 +36,6 @@ The springs were measured on the tram at the GTT depot in Collegno and compared 
 <figure>
   <img src="images/shackle-measurement.jpg" alt="Measuring the shackle pin diameters with a tape measure">
   <figcaption>Measuring the shackles on site.</figcaption>
-</figure>
-
-<figure>
-  <img src="images/original-drawing-primary.jpg" alt="Original technical drawing of the primary leaf spring">
-  <figcaption>Original drawing of the primary leaf spring (GTT archives).</figcaption>
 </figure>
 
 <figure>
@@ -65,4 +63,12 @@ The stiffness was calculated analytically for four idealised plan shapes of the 
 
 The result depends strongly on the assumed shape. The semi-elliptical model is the closest to the nominal value for both springs (for the secondary spring the difference is negligible), and the finite-element result agrees with it to within 0.4%. Choosing the wrong idealisation would give a suspension far too soft or too stiff.
 
-<p class="note">Bachelor's thesis in Mechanical Engineering, Politecnico di Torino, A.Y. 2023/2024, supervised by Prof. Nicolò Zampieri and Prof. Nicola Bosso, for the Associazione Torinese Tram Storici. Photos taken on site at the GTT depot in Collegno; original drawing from the GTT archives.</p>
+## Limitations
+
+The analytical formulas idealise the leaf pack and ignore friction between the leaves; the finite-element model covers the primary spring only.
+
+## What I learned
+
+Original drawings and on-site measurements rarely agree perfectly: reconciling them is part of the design work.
+
+<p class="note">Bachelor's thesis in Mechanical Engineering, Politecnico di Torino, A.Y. 2023/2024, supervised by Prof. Nicolò Zampieri and Prof. Nicola Bosso, for the Associazione Torinese Tram Storici. Photos taken by me on site at the GTT depot in Collegno.</p>

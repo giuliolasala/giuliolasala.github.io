@@ -7,13 +7,16 @@ context: Politecnico di Torino · Numerical Modelling
 date_label: July 2025
 team: Group of 4, with Simone Kodra, Sergio Baldo and Michele Blundo
 tools: [MATLAB, Finite elements, Advection–diffusion, Implicit Euler]
-order: 7
+order: 12
 cover: images/cover-heat-exchanger.png
 math: true
 links:
   - label: Source code (MATLAB)
     url: https://github.com/giuliolasala/giuliolasala.github.io/tree/main/projects/fem-heat-exchanger/code
+category: numerical
+key_result: "A complete finite-element chain (flow, steady heat transport and transient response) for the air side of a staggered-tube heat exchanger."
 ---
+
 
 ## Problem
 
@@ -57,8 +60,16 @@ For the transient, the water temperature was held at 315 K, dropped to 278 K aft
   <figcaption>Step changes of the water temperature (red) and response of the mean air temperature on the mid-line of the section (blue).</figcaption>
 </figure>
 
+## My role
+
+Simone Kodra and I developed the numerical model, working closely together. I set up the domain, the mesh and the boundary conditions and wrote the steady flow and temperature solution; Simone wrote the transient part. Sergio Baldo and Michele Blundo wrote the report.
+
 ## Limitations
 
 The flow is a potential (Darcy-type) flow rather than a solution of the Navier–Stokes equations, and the velocity is normalised and scaled before entering the transport equation. The results show the qualitative behaviour of the exchanger, not its actual performance.
 
-<p class="note">Group project with Simone Kodra, Sergio Baldo and Michele Blundo. The code uses the Mesh Toolbox of Prof. Paolo Bardella (Politecnico di Torino), provided with the course and not included here. The heat exchanger render comes from the earlier thermodynamics project in which the exchanger was sized.</p>
+## What I learned
+
+How the parts of a finite-element code fit together, from mesh and assembly to boundary conditions and time integration, and why advection-dominated transport needs stabilisation.
+
+<p class="note">Group project with Simone Kodra, Sergio Baldo and Michele Blundo, Numerical Modelling course, Politecnico di Torino. The code uses the Mesh Toolbox of Prof. Paolo Bardella, provided with the course and not included here. The heat-exchanger render is my own, from an earlier thermodynamics project.</p>

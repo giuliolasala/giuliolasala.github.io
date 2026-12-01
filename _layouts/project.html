@@ -5,6 +5,7 @@ layout: default
   <p class="eyebrow"><a href="{{ '/' | relative_url }}#projects">← All projects</a></p>
   <h1>{{ page.title }}</h1>
   {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+  {% if page.key_result %}<p class="key-result"><span>Key result</span>{{ page.key_result }}</p>{% endif %}
   <dl class="facts">
     {% if page.context %}<div><dt>Context</dt><dd>{{ page.context }}</dd></div>{% endif %}
     {% if page.date_label %}<div><dt>Date</dt><dd>{{ page.date_label }}</dd></div>{% endif %}

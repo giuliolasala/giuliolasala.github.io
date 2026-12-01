@@ -7,12 +7,15 @@ context: DTU · 28244 Combustion and High Temperature Processes
 date_label: December 2025
 team: Individual project
 tools: [MATLAB, Chemical kinetics, Particle dynamics, Char oxidation, ODE solvers]
-order: 5
-cover: images/cover-map.png
+order: 7
+cover: images/cover-co-avedore.jpg
 links:
   - label: Source code (MATLAB)
     url: https://github.com/giuliolasala/giuliolasala.github.io/tree/main/projects/co-straw-boiler/code
+category: combustion
+key_result: "Char particles larger than about 243 µm finish burning in the cold upper freeboard, where CO no longer oxidises: a mechanism behind the measured CO peaks."
 ---
+
 
 ## Problem
 
@@ -46,7 +49,7 @@ Two mechanisms could explain it: **stratification**, where CO-rich gas meets the
 
 <figure>
   <img src="images/char-conversion.png" alt="Char conversion and particle radius along the path for six initial diameters and the critical diameter">
-  <figcaption>Char conversion (top) and particle radius (bottom) along the path for initial diameters from 10 to 736 µm; the dashed line is the critical size of 243 µm.</figcaption>
+  <figcaption>Char conversion (top) and particle radius (bottom) for diameters from 10 to 736 µm; dashed: critical size, 243 µm.</figcaption>
 </figure>
 
 **Gas-phase CO.** The gas spends about 7.2 s between the lower freeboard and the outlet. CO released at the start of the freeboard or where 150 µm char burns out is fully oxidised; the same CO at a constant 900 K hardly reacts at all.
@@ -70,12 +73,14 @@ Combining the two effects, particles that finish burning above the hot zone rele
   <figcaption>Exit CO against initial char particle diameter.</figcaption>
 </figure>
 
-## Interpretation and recommendations
-
-The steady 200–400 ppm baseline is most consistent with stratification, while the peaks after each vibration match the entrainment of coarse char. The proposed measures are better secondary-air penetration and a more stable hot zone, to mix the gas before it cools, and gentler or phased grate vibrations, to limit coarse-char release. Fast CO, O₂ and temperature signals, spatial traverses and char sampling during vibrations would separate the two mechanisms more sharply.
+**What it means.** The steady 200–400 ppm baseline points to stratification, the peaks after each vibration to entrained coarse char. Better secondary-air penetration with a more stable hot zone, and gentler or phased grate vibrations, would address the two mechanisms.
 
 ## Limitations
 
 The one-dimensional, plug-flow description ignores recirculation and turbulent mixing, and the measured profiles are sparse. The model explains the mechanisms and their trends; it does not predict the CO level quantitatively.
 
-<p class="note">The operating data and measurements of the Masnedø boiler were provided with DTU course 28244.</p>
+## What I learned
+
+Two competing explanations can be told apart with simple models, if each one is followed to its consequences and checked against the measured profiles.
+
+<p class="note">Operating data and measurements of the Masnedø boiler provided with DTU course 28244. Cover photo: Avedøre Power Station, Copenhagen, by G®iffen (Wikimedia Commons, public domain); not the plant studied.</p>
