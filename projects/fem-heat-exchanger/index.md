@@ -8,7 +8,7 @@ date_label: July 2025
 team: Group of 4, with Simone Kodra, Sergio Baldo and Michele Blundo
 tools: [MATLAB, Finite elements, Advection–diffusion, Implicit Euler]
 order: 12
-cover: images/cover-heat-exchanger.png
+cover: images/cover-fem-tube-bank.png
 math: true
 links:
   - label: Source code (MATLAB)

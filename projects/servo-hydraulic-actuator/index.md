@@ -8,7 +8,7 @@ date_label: May 2026
 team: Individual project
 tools: [MATLAB, State-space control, LQR, Hydraulics]
 order: 16
-cover: images/cover-servo-valve.png
+cover: images/cover-servo-scheme.png
 math: true
 links:
   - label: Source code (MATLAB)

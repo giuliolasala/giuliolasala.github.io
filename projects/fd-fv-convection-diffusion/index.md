@@ -8,7 +8,7 @@ date_label: March 2026
 team: Individual project
 tools: [MATLAB, Finite differences, Finite volumes, CDS / UDS, Linear solvers]
 order: 11
-cover: images/cover-convdiff-matlab.png
+cover: images/cover-fdfv-scheme.png
 math: true
 links:
   - label: Source code (MATLAB)

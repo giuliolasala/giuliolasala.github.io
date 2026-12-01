@@ -8,7 +8,7 @@ date_label: June 2025
 team: Pair project with Simone Kodra
 tools: [MATLAB, Shaft design, Fatigue, Rolling bearings, DIN 3990]
 order: 15
-cover: images/cover-shaft.png
+cover: images/cover-gearbox-scheme.png
 math: true
 category: mechanical
 key_result: "Shafts and bearings verified (minimum static safety factor 4.85, bearing life 66,700 h against 50,000 h); the DIN check flagged the helical stage for redesign."

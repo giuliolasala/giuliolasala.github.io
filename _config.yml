@@ -8,7 +8,9 @@ lang: en
 author:
   name: Giulio La Sala
   github: giuliolasala
-  linkedin: ""   # add the LinkedIn profile slug once the profile is ready
+  linkedin: giulio-la-sala
+  email: giuliolasala2003@gmail.com
+  location: Turin, Italy
 
 markdown: kramdown
 kramdown:

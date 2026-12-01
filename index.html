@@ -5,6 +5,14 @@ layout: default
 <section class="hero">
   <h1>{{ site.author.name }}</h1>
   <p class="tagline">{{ site.tagline }}</p>
+  <p class="contact">
+    <span>{{ site.author.location }}</span>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+    <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+    <a href="{{ '/assets/cv/CV_Giulio_La_Sala_industry.pdf' | relative_url }}">CV (industry, PDF)</a>
+    <a href="{{ '/assets/cv/CV_Giulio_La_Sala_research.pdf' | relative_url }}">CV (research, PDF)</a>
+  </p>
   <p class="about">MSc in Mechanical Engineering at Politecnico di Torino (graduation on 11 December 2026), with a year at the Technical University of Denmark (DTU) as an Erasmus+ student. My master's thesis, carried out at DTU, applies CFD and Bayesian optimisation to the shape of supersonic stator blades for two-phase turbines. This page collects selected projects in CFD, combustion, numerical methods, energy systems and mechanical design, with summaries, figures and, where possible, the source code.</p>
 </section>
 
