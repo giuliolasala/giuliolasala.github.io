@@ -12,8 +12,8 @@ order: 1
 cover: images/cover-mach-v3.png
 math: true
 links:
-  - label: Full thesis (PDF, Politecnico di Torino)
-    url: https://webthesis.biblio.polito.it/43805/1/tesi.pdf
+  - label: Full thesis (WebThesis, Politecnico di Torino)
+    url: https://webthesis.biblio.polito.it/43805/
 category: cfd
 key_result: "Isentropic efficiency raised from 0.9700 to 0.9747, a 15.7% cut of the residual loss, with mass flow and outlet angle kept on target."
 ---
